@@ -1,4 +1,4 @@
-import { JSX, Suspense, cache } from "react";
+import { JSX, cache } from "react";
 import { Metadata } from "next";
 import type { PokemonTCG } from "@pokelib/pokemon-tcg-sdk-typescript";
 import { findCardsByQueries } from "@/lib/pokemon-tcg";
@@ -110,20 +110,18 @@ export default async function PokemonPage({
 
   return (
     <Body>
-      <Suspense>
-        {cards.length === 0 ? (
-          <div>No cards found for this Pokémon.</div>
-        ) : (
-          <>
-            <Header
-              title={pokemonName}
-              subtitle={`#${resolvedParams.nationalPokedexNumber}`}
-              totalCards={cards.length}
-            />
-            <CardGrid cardCollection={cards} />
-          </>
-        )}
-      </Suspense>
+      {cards.length === 0 ? (
+        <div>No cards found for this Pokémon.</div>
+      ) : (
+        <>
+          <Header
+            title={pokemonName}
+            subtitle={`#${resolvedParams.nationalPokedexNumber}`}
+            totalCards={cards.length}
+          />
+          <CardGrid cardCollection={cards} />
+        </>
+      )}
     </Body>
   );
 }

@@ -263,6 +263,7 @@ export default async function ArtistsPage(): Promise<JSX.Element> {
             <Link
               key={artist.name}
               href={artist.href}
+              prefetch={false}
               className={`${artist.bgColor} ${artist.hoverColor} rounded-lg p-6 transition-colors duration-200 shadow-lg`}
             >
               <div className="h-full flex flex-col justify-between">

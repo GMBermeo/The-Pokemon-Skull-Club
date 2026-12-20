@@ -1,5 +1,5 @@
 "use client";
-import { useState, JSX } from "react";
+import { useRef, type JSX } from "react";
 import Link from "next/link";
 
 interface Route {
@@ -47,81 +47,56 @@ const routes: Route[] = [
 ];
 
 export const FloatingMenu = (): JSX.Element => {
-  const [isOpen, setIsOpen] = useState(false);
+  const menu = useRef<HTMLDetailsElement>(null);
 
   return (
-    <>
-      {/* Always present in HTML for SEO, but visually hidden */}
-      <nav className="sr-only" aria-label="Site Navigation">
-        {routes.map((route) => (
-          <Link key={route.path} href={route.path}>
-            {route.label}
-          </Link>
-        ))}
+    <details ref={menu} className="group fixed bottom-4 right-4 z-50">
+      <summary
+        aria-label="Toggle navigation menu"
+        aria-controls="floating-navigation"
+        className="list-none cursor-pointer bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-800 rounded-full p-4 shadow-lg hover:opacity-90 transition-opacity [&::-webkit-details-marker]:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path className="group-open:hidden" d="M3 6h18M3 12h18M3 18h18" />
+          <path className="hidden group-open:block" d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </summary>
+      <nav
+        id="floating-navigation"
+        aria-label="Site Navigation"
+        className="absolute bottom-16 right-0 w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto bg-white dark:bg-slate-700 rounded-lg shadow-xl py-3"
+      >
+        <h3 className="text-slate-800 dark:text-slate-100 font-medium p-4">
+          Pages
+        </h3>
+        <ul>
+          {routes.map((route) => (
+            <li key={route.path}>
+              <Link
+                href={route.path}
+                prefetch={false}
+                className="block px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+                onClick={() => menu.current?.removeAttribute("open")}
+              >
+                <span
+                  className={`${route.className} text-slate-800 dark:text-slate-100`}
+                >
+                  {route.label}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
-
-      {/* Visual floating menu for users */}
-      <div className="fixed bottom-4 right-4 z-50">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-800 rounded-full p-4 shadow-lg hover:opacity-90 transition-opacity"
-          aria-label="Toggle navigation menu"
-          aria-expanded={isOpen}
-          aria-controls="floating-navigation"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {isOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <>
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </>
-            )}
-          </svg>
-        </button>
-
-        <div
-          id="floating-navigation"
-          className={`absolute bottom-16 right-0 w-80 bg-white dark:bg-slate-700 rounded-lg shadow-xl transition-opacity ${
-            isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          <nav className="py-3">
-            <h3 className="text-slate-800 dark:text-slate-100 font-medium p-4">
-              Pages
-            </h3>
-            <ul className="list-none m-0 p-0">
-              {routes.map((route) => (
-                <li key={route.path}>
-                  <Link
-                    href={route.path}
-                    className="block px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <span
-                      className={`${route.className} text-slate-800 dark:text-slate-100`}
-                    >
-                      {route.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </>
+    </details>
   );
 };

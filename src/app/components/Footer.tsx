@@ -9,6 +9,7 @@ export function Footer(): JSX.Element {
         <div className="flex justify-between sm:flex-col md:flex-row">
           <Link
             href="/"
+            prefetch={false}
             className="hidden opacity-50 hover:opacity-100 dark:opacity-100 md:block"
             aria-label="Bone Club home"
           >

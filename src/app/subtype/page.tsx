@@ -105,6 +105,7 @@ export default async function SubtypePage(): Promise<JSX.Element> {
             <Link
               key={subtype.name}
               href={subtype.href}
+              prefetch={false}
               className={`${subtype.bgColor} ${subtype.hoverColor} rounded-lg p-6 transition-colors duration-200 shadow-lg`}
             >
               <div className="h-full flex flex-col justify-between">

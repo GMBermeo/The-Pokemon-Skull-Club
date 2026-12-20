@@ -1,3 +1,34 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Keep repeated utility lists out of each card's HTML and server payload. */
+  .card-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4;
+  }
+
+  .card-grid > li {
+    @apply flex flex-col gap-2 min-w-0;
+  }
+
+  .card-grid > li > div {
+    @apply flex justify-between gap-x-1 text-xs sm:text-sm;
+  }
+
+  .card-grid span:last-child {
+    @apply text-right;
+  }
+
+  .card-grid p {
+    @apply text-xs;
+  }
+
+  .card-grid a {
+    @apply mt-auto transition-opacity;
+  }
+
+  .card-grid img {
+    @apply rounded-lg w-full h-auto;
+  }
+}

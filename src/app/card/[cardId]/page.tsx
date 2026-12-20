@@ -114,7 +114,7 @@ export default async function CardPage({
       <div className="max-w-screen-lg">
         <Suspense>
           <div className="font-bold space-y-2 mb-4 justify-between flex xs:flex-col md:flex-row w-full">
-            <Link href="/">
+            <Link href="/" prefetch={false}>
               <h1 className="text-4xl">{card.name}</h1>{" "}
             </Link>
             <h2 className="text-lg">{card.id}</h2>

@@ -12,7 +12,7 @@ export const Header = (props: HeaderProps): JSX.Element => {
   return (
     <div className="font-bold space-y-2 mb-4 justify-between flex flex-col md:flex-row w-full">
       <div>
-        <Link href="/">
+        <Link href="/" prefetch={false}>
           <h1 className="text-4xl">{props.title}</h1>{" "}
         </Link>
         <h2 className="text-xl">{props.subtitle}</h2>

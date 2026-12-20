@@ -52,7 +52,10 @@ Import SDK interfaces with `import type` when only types are needed.
 
 ## Vercel cost controls
 
-- External Pokémon TCG images served via `images.pokemontcg.io` with `unoptimized: true` (bypasses paid Image Optimization)
+- The Vercel project redirects `pokemon-tcg.bermeo.dev` and `pokemon-trading-card-game.bermeo.dev` directly to `https://pokemon.bermeo.dev` with HTTP 308. Manage these in Project Settings → Domains. Paths and query strings are preserved.
+- Internal navigation links use `prefetch={false}`. The menu uses a single native disclosure so its links work without JavaScript.
+- Collection grids use server-rendered links, shared CSS and fixed-size thumbnails served directly by the image host. Only the first six thumbnails load eagerly. Card details retain the full descriptions.
+- Keep the loading boundary scoped to card details. A root loading boundary or a Suspense wrapper around a static grid can hide its links until the browser runs React's reveal script.
 - 1-year immutable cache headers on `/icons`, `/social`, `/opengraph`
 - Both standard and rare pages for all 1025 Pokédex numbers are statically generated at build; unknown numbers return 404 without API calls
 - Card details use on-demand static generation: the first visit renders HTML on the server, then the page and upstream data are cached for 30 days. A first visit can be slower; prices are snapshots, not live quotes

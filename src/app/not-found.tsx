@@ -20,6 +20,7 @@ export default function NotFound(): JSX.Element {
         </p>
         <Link
           href="/"
+          prefetch={false}
           className="mt-4 px-6 py-3 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-lg hover:opacity-90 transition-opacity"
         >
           Back to Collection
